@@ -1,0 +1,770 @@
+/*
+ * Modern Racing Theme
+ * Inspired by F1/motorsport broadcast graphics:
+ *   - Dark backgrounds with high contrast
+ *   - Bold accent colors (red, yellow timing strips)
+ *   - Clean sans-serif typography
+ *   - Sharp edges mixed with subtle rounding
+ *   - Data-forward, information-dense layout
+ */
+
+/* ====== CSS Custom Properties ====== */
+:root {
+  /* Core palette */
+  --racing-bg: #0f1117;
+  --racing-surface: #1a1d27;
+  --racing-surface-alt: #232735;
+  --racing-border: #2e3348;
+  --racing-border-light: #3a3f54;
+
+  /* Text */
+  --racing-text: #e8eaf0;
+  --racing-text-secondary: #9399ae;
+  --racing-text-muted: #6b7190;
+
+  /* Accents */
+  --racing-red: #e10600;
+  --racing-red-dark: #b80500;
+  --racing-yellow: #ffd700;
+  --racing-green: #00d170;
+  --racing-blue: #0090ff;
+  --racing-blue-dark: #0070cc;
+
+  /* Banner / header */
+  --racing-banner-bg: linear-gradient(135deg, #0f1117 0%, #1a1d27 50%, #e10600 200%);
+  --racing-banner-stripe: var(--racing-red);
+
+  /* Buttons */
+  --racing-btn-bg: linear-gradient(180deg, #2a2e3d 0%, #1e2130 100%);
+  --racing-btn-hover: linear-gradient(180deg, #343950 0%, #282d3e 100%);
+  --racing-btn-border: #3a3f54;
+  --racing-btn-text: #e8eaf0;
+
+  /* Tables */
+  --racing-row-even: #1a1d27;
+  --racing-row-odd: #1f2230;
+  --racing-row-hover: #262a3a;
+  --racing-th-bg: #0f1117;
+  --racing-td-border: #2e3348;
+
+  /* Modals */
+  --racing-modal-bg: #1a1d27;
+  --racing-modal-border: #2e3348;
+
+  /* Inputs */
+  --racing-input-bg: #0f1117;
+  --racing-input-border: #3a3f54;
+  --racing-input-focus: var(--racing-blue);
+
+  /* Transitions */
+  --racing-transition: 0.15s ease;
+
+  /* Shadows */
+  --racing-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+  --racing-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* ====== Base / Body ====== */
+/* html.theme-modern applied early (before body exists) to prevent white flash */
+html.theme-modern {
+  background-color: var(--racing-bg);
+}
+
+body.theme-modern {
+  background-color: var(--racing-bg);
+  color: var(--racing-text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ====== Banner ====== */
+body.theme-modern .banner {
+  background: var(--racing-bg);
+  border-bottom: 3px solid var(--racing-red);
+  height: 60px;
+  box-shadow: 0 2px 20px rgba(225, 6, 0, 0.15);
+}
+
+body.theme-modern .banner .banner_title {
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  line-height: 60px;
+  top: 0;
+}
+
+body.theme-modern .banner .back_button {
+  height: 60px;
+  padding-top: 10px;
+  opacity: 0.8;
+  transition: opacity var(--racing-transition);
+}
+
+body.theme-modern .banner .back_button:hover {
+  opacity: 1;
+}
+
+body.theme-modern .banner .help p {
+  color: var(--racing-yellow);
+}
+
+body.theme-modern .banner img.logo {
+  filter: brightness(1.1);
+}
+
+/* ====== Typography ====== */
+body.theme-modern th {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--racing-text-secondary);
+  padding: 10px 10px;
+}
+
+body.theme-modern td {
+  border-color: var(--racing-td-border);
+  color: var(--racing-text);
+  font-size: 14px;
+  padding: 10px 12px;
+}
+
+/* ====== Tables ====== */
+body.theme-modern table {
+  border: none;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+body.theme-modern thead th {
+  background: var(--racing-th-bg) !important;
+  border-bottom: 2px solid var(--racing-red);
+  position: sticky;
+  top: 0;
+  z-index: 4;
+}
+
+body.theme-modern thead th a {
+  color: var(--racing-text-secondary);
+  text-decoration: none;
+}
+
+body.theme-modern thead th a:hover {
+  color: var(--racing-text);
+}
+
+body.theme-modern tbody tr {
+  transition: background-color var(--racing-transition);
+}
+
+body.theme-modern tbody tr:nth-child(even) td,
+body.theme-modern tr.d0 td {
+  background-color: var(--racing-row-even);
+}
+
+body.theme-modern tbody tr:nth-child(odd) td,
+body.theme-modern tr.d1 td {
+  background-color: var(--racing-row-odd);
+}
+
+body.theme-modern tbody tr:hover td {
+  background-color: var(--racing-row-hover) !important;
+}
+
+body.theme-modern tr.highlight td {
+  background-color: var(--racing-red) !important;
+  color: #ffffff;
+}
+
+body.theme-modern .main_table {
+  background: var(--racing-surface);
+}
+
+/* ====== Block Buttons ====== */
+body.theme-modern .block_buttons input[type='button'],
+body.theme-modern .block_buttons input[type='submit'],
+body.theme-modern .block_buttons .button_link {
+  background: var(--racing-btn-bg);
+  border: 1px solid var(--racing-btn-border);
+  color: var(--racing-btn-text);
+  border-radius: 6px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: all var(--racing-transition);
+  text-shadow: none;
+  box-shadow: var(--racing-shadow);
+}
+
+body.theme-modern .block_buttons input[type='button']:hover,
+body.theme-modern .block_buttons input[type='submit']:hover,
+body.theme-modern .block_buttons .button_link:hover {
+  background: var(--racing-btn-hover);
+  border-color: var(--racing-blue);
+  box-shadow: 0 0 12px rgba(0, 144, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+body.theme-modern .block_buttons input[type='button']:active,
+body.theme-modern .block_buttons input[type='submit']:active,
+body.theme-modern .block_buttons .button_link:active {
+  transform: translateY(0);
+}
+
+body.theme-modern .block_buttons input[disabled][type='button'],
+body.theme-modern .block_buttons input[disabled][type='submit'],
+body.theme-modern .block_buttons a.button_link.disabled {
+  background: var(--racing-surface-alt);
+  border-color: var(--racing-border);
+  color: var(--racing-text-muted);
+  box-shadow: none;
+}
+
+body.theme-modern .block_buttons input.delete_button {
+  background: linear-gradient(180deg, #c62828 0%, #a01010 100%);
+  border-color: #e10600;
+}
+
+body.theme-modern .block_buttons input.delete_button:hover {
+  background: linear-gradient(180deg, #e10600 0%, #c62828 100%);
+  border-color: #ff3030;
+}
+
+/* Index page button colors */
+body.theme-modern .block_buttons a.button_link.before_button {
+  color: var(--racing-yellow);
+  border-left: 3px solid var(--racing-yellow);
+}
+
+body.theme-modern .block_buttons a.button_link.during_button {
+  color: var(--racing-green);
+  border-left: 3px solid var(--racing-green);
+}
+
+body.theme-modern .block_buttons a.button_link.after_button {
+  color: var(--racing-blue);
+  border-left: 3px solid var(--racing-blue);
+}
+
+body.theme-modern .block_buttons a.button_link.other_button {
+  color: #c084fc;
+  border-left: 3px solid #c084fc;
+}
+
+/* ====== Inputs & Forms ====== */
+body.theme-modern input[type='text'],
+body.theme-modern input[type='number'],
+body.theme-modern input[type='password'],
+body.theme-modern select,
+body.theme-modern textarea {
+  background-color: var(--racing-input-bg);
+  border: 1px solid var(--racing-input-border);
+  color: var(--racing-text);
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-family: inherit;
+  transition: border-color var(--racing-transition), box-shadow var(--racing-transition);
+}
+
+body.theme-modern input[type='text']:focus,
+body.theme-modern input[type='number']:focus,
+body.theme-modern input[type='password']:focus,
+body.theme-modern select:focus,
+body.theme-modern textarea:focus {
+  border-color: var(--racing-input-focus);
+  box-shadow: 0 0 0 3px rgba(0, 144, 255, 0.15);
+  outline: none;
+}
+
+body.theme-modern label {
+  color: var(--racing-text-secondary);
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ====== Modal Dialogs ====== */
+body.theme-modern .modal_dialog {
+  background: var(--racing-modal-bg);
+  border: 1px solid var(--racing-modal-border);
+  border-top: 3px solid var(--racing-red);
+  border-radius: 8px;
+  box-shadow: var(--racing-shadow-lg);
+}
+
+body.theme-modern .modal_dialog h2,
+body.theme-modern .modal_dialog h3 {
+  color: var(--racing-text);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* ====== Flipswitch (toggle) ====== */
+body.theme-modern div.flipswitch {
+  background-color: var(--racing-surface-alt);
+  border-color: var(--racing-border);
+  border-radius: 20px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+body.theme-modern div.flipswitch .on {
+  background-color: var(--racing-surface);
+  border-color: var(--racing-border-light);
+  border-radius: 50%;
+  color: var(--racing-text-secondary);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+body.theme-modern div.flipswitch .off {
+  color: var(--racing-text-muted);
+}
+
+body.theme-modern div.flipswitch.checked {
+  background-color: var(--racing-green);
+  border-color: var(--racing-green);
+}
+
+body.theme-modern div.flipswitch.checked .on {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: var(--racing-green);
+}
+
+body.theme-modern div.flipswitch.checked .off {
+  color: #ffffff;
+}
+
+/* ====== Mobile components (mselect, mradio, mlistview) ====== */
+body.theme-modern div.mselect-inner {
+  background-color: var(--racing-surface-alt);
+  border-color: var(--racing-border);
+  color: var(--racing-text);
+  text-shadow: none;
+  border-radius: 6px;
+}
+
+body.theme-modern div.mselect-inner:hover {
+  background-color: var(--racing-row-hover);
+  border-color: var(--racing-border-light);
+}
+
+body.theme-modern .mradio label {
+  background-color: var(--racing-surface-alt);
+  border-color: var(--racing-border);
+  color: var(--racing-text);
+  text-shadow: none;
+  border-radius: 6px;
+}
+
+body.theme-modern .mradio label:hover {
+  background-color: var(--racing-row-hover);
+}
+
+body.theme-modern .mradio label.on:after {
+  border-color: var(--racing-blue);
+}
+
+body.theme-modern .mlistview > li {
+  border-color: var(--racing-border);
+  color: var(--racing-text);
+}
+
+body.theme-modern .mlistview > li.button {
+  background-color: var(--racing-surface-alt);
+  border-color: var(--racing-border);
+  color: var(--racing-text);
+}
+
+body.theme-modern .mlistview > li.button:hover {
+  background-color: var(--racing-row-hover);
+}
+
+body.theme-modern div.mtext {
+  background-color: var(--racing-input-bg);
+  border-color: var(--racing-border);
+  color: var(--racing-text);
+  text-shadow: none;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+body.theme-modern div.mtext input[type='text'],
+body.theme-modern div.mtext input[type='number'] {
+  background: transparent;
+  border: none;
+  color: var(--racing-text);
+}
+
+body.theme-modern div.mtext input[type='text']:focus,
+body.theme-modern div.mtext input[type='number']:focus {
+  box-shadow: 0 0 12px var(--racing-blue);
+}
+
+/* ====== White button override ====== */
+body.theme-modern input.white-button {
+  background-color: var(--racing-surface-alt);
+  border-color: var(--racing-border);
+  color: var(--racing-text);
+  text-shadow: none;
+  transition: all var(--racing-transition);
+}
+
+body.theme-modern input.white-button:hover {
+  background-color: var(--racing-row-hover);
+  border-color: var(--racing-blue);
+}
+
+/* ====== Check-in page specifics ====== */
+body.theme-modern #main-checkin-table-div {
+  background: var(--racing-bg);
+}
+
+body.theme-modern #top-buttons {
+  background: var(--racing-surface);
+  border-bottom: 1px solid var(--racing-border);
+}
+
+body.theme-modern #mobile-button {
+  background: var(--racing-btn-bg) !important;
+  border: 1px solid var(--racing-btn-border) !important;
+  color: var(--racing-text) !important;
+  border-radius: 6px;
+}
+
+body.theme-modern img.checkin-photo {
+  border-radius: 4px;
+  border: 1px solid var(--racing-border);
+}
+
+body.theme-modern .checkin-status {
+  color: var(--racing-text);
+}
+
+body.theme-modern div.carname {
+  color: var(--racing-text-secondary);
+}
+
+/* ====== Find racer bar ====== */
+body.theme-modern #find-racer {
+  background-color: var(--racing-surface);
+  border-top: 2px solid var(--racing-red);
+  color: var(--racing-text);
+}
+
+body.theme-modern #find-racer-text {
+  background-color: var(--racing-input-bg);
+  color: var(--racing-text);
+  border: 1px solid var(--racing-border);
+  border-radius: 4px;
+}
+
+body.theme-modern .notfound #find-racer-text {
+  background-color: #4a1520;
+  border-color: var(--racing-red);
+}
+
+body.theme-modern .found-racer {
+  background-color: rgba(0, 209, 112, 0.3);
+}
+
+/* ====== Links ====== */
+body.theme-modern a {
+  color: var(--racing-blue);
+  transition: color var(--racing-transition);
+}
+
+body.theme-modern a:hover {
+  color: #40b0ff;
+}
+
+/* ====== Scrollbars (Webkit) ====== */
+body.theme-modern ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+body.theme-modern ::-webkit-scrollbar-track {
+  background: var(--racing-bg);
+}
+
+body.theme-modern ::-webkit-scrollbar-thumb {
+  background: var(--racing-border-light);
+  border-radius: 4px;
+}
+
+body.theme-modern ::-webkit-scrollbar-thumb:hover {
+  background: var(--racing-text-muted);
+}
+
+/* ====== Ajax status indicators ====== */
+body.theme-modern #ajax_working {
+  background-color: var(--racing-green);
+  color: #000;
+  border-radius: 6px 6px 0 0;
+  font-weight: 600;
+}
+
+body.theme-modern #ajax-failure {
+  background-color: var(--racing-red);
+  color: #fff;
+  border-radius: 6px 6px 0 0;
+  font-weight: 600;
+}
+
+/* ====== Settings page ====== */
+body.theme-modern .settings_group {
+  background: var(--racing-surface);
+  border: 1px solid var(--racing-border);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+/* ====== Index page spacer ====== */
+body.theme-modern div.index_spacer {
+  border-bottom: 1px solid var(--racing-border);
+  margin: 0 auto 10px auto;
+  width: 200px;
+}
+
+/* ====== Coordinator page ====== */
+body.theme-modern .heat_number,
+body.theme-modern .round_name {
+  color: var(--racing-text);
+}
+
+/* ====== Warning text ====== */
+body.theme-modern p.warning,
+body.theme-modern p.warning a {
+  color: var(--racing-red);
+}
+
+/* ====== Exclude/trophy ineligible ====== */
+body.theme-modern tr.exclude td {
+  opacity: 0.5;
+}
+
+/* ====== Quick Check-In page overrides ====== */
+body.theme-modern #search-section {
+  background: var(--racing-surface);
+  border-bottom: 1px solid var(--racing-border);
+}
+
+body.theme-modern #search-input {
+  background: var(--racing-input-bg);
+  border: 2px solid var(--racing-border);
+  color: var(--racing-text);
+  border-radius: 8px;
+}
+
+body.theme-modern #search-input:focus {
+  border-color: var(--racing-blue);
+  box-shadow: 0 0 12px rgba(0, 144, 255, 0.2);
+}
+
+body.theme-modern #search-results-count {
+  color: var(--racing-text-secondary);
+}
+
+body.theme-modern #racer-card {
+  background: var(--racing-surface);
+}
+
+body.theme-modern #racer-nav {
+  background: var(--racing-surface-alt);
+  border-bottom: 1px solid var(--racing-border);
+}
+
+body.theme-modern .nav-button {
+  background: var(--racing-red);
+}
+
+body.theme-modern .nav-button:hover {
+  background: var(--racing-red-dark);
+}
+
+body.theme-modern .nav-button:disabled {
+  background: var(--racing-surface-alt);
+}
+
+body.theme-modern #racer-name {
+  color: var(--racing-text);
+}
+
+body.theme-modern #racer-details {
+  color: var(--racing-text-secondary);
+}
+
+body.theme-modern #racer-details .detail-label {
+  color: var(--racing-text);
+}
+
+body.theme-modern #missing-info {
+  background: rgba(225, 6, 0, 0.1);
+  border-color: var(--racing-red);
+}
+
+body.theme-modern #missing-info-title {
+  color: var(--racing-red);
+}
+
+body.theme-modern #missing-info-list li {
+  color: var(--racing-text-secondary);
+}
+
+body.theme-modern .action-button {
+  background: var(--racing-surface-alt);
+  border-color: var(--racing-border);
+}
+
+body.theme-modern .action-button:hover {
+  border-color: var(--racing-blue);
+  box-shadow: 0 0 12px rgba(0, 144, 255, 0.15);
+}
+
+body.theme-modern .action-label {
+  color: var(--racing-text);
+}
+
+body.theme-modern .photo-button.has-photo {
+  border-color: var(--racing-green);
+  background: rgba(0, 209, 112, 0.08);
+}
+
+body.theme-modern .photo-button.no-photo {
+  border-color: var(--racing-red);
+  background: rgba(225, 6, 0, 0.08);
+}
+
+body.theme-modern .pass-button {
+  background: linear-gradient(180deg, var(--racing-red) 0%, var(--racing-red-dark) 100%);
+  border-color: var(--racing-red);
+  box-shadow: 0 4px 20px rgba(225, 6, 0, 0.3);
+}
+
+body.theme-modern .pass-button:hover {
+  background: linear-gradient(180deg, #ff1a14 0%, var(--racing-red) 100%);
+  box-shadow: 0 4px 24px rgba(225, 6, 0, 0.5);
+}
+
+body.theme-modern .pass-button.is-passed {
+  background: linear-gradient(180deg, var(--racing-green) 0%, #00a85a 100%);
+  border-color: var(--racing-green);
+  box-shadow: 0 4px 20px rgba(0, 209, 112, 0.3);
+}
+
+body.theme-modern .pass-button.is-passed:hover {
+  box-shadow: 0 4px 24px rgba(0, 209, 112, 0.5);
+}
+
+body.theme-modern #prompt-section {
+  color: var(--racing-text-muted);
+}
+
+body.theme-modern #no-results {
+  color: var(--racing-red);
+}
+
+body.theme-modern #search-clear {
+  color: var(--racing-text-muted);
+}
+
+body.theme-modern #search-clear:hover {
+  color: var(--racing-text);
+}
+
+/* ====== Theme toggle button in banner ====== */
+#theme-toggle {
+  position: absolute;
+  left: 66px;
+  bottom: 4px;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-family: sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 0.15s ease;
+  z-index: 5;
+}
+
+#theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.5);
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* ====== Login page ====== */
+body.theme-modern legend {
+  color: var(--racing-text);
+  font-size: 20px;
+  font-weight: 600;
+  text-align: center;
+  padding: 20px 0 10px 0;
+}
+
+body.theme-modern .index_background {
+  background: var(--racing-bg);
+}
+
+/* ====== Headings ====== */
+body.theme-modern h1,
+body.theme-modern h2,
+body.theme-modern h3,
+body.theme-modern h4 {
+  color: var(--racing-text);
+}
+
+/* ====== General text elements ====== */
+body.theme-modern p {
+  color: var(--racing-text);
+}
+
+body.theme-modern .block_buttons label,
+body.theme-modern .block_buttons span,
+body.theme-modern .block_buttons p {
+  color: var(--racing-text);
+}
+
+/* ====== Setup page ====== */
+body.theme-modern #steps_div {
+  background: var(--racing-surface);
+}
+
+body.theme-modern .step_enabled {
+  color: var(--racing-text);
+}
+
+/* ====== Coordinator page ====== */
+body.theme-modern #now-racing-group {
+  background: var(--racing-surface);
+  border: 1px solid var(--racing-border);
+  border-radius: 8px;
+}
+
+body.theme-modern #supplemental-group {
+  background: var(--racing-surface);
+}
+
+/* ====== Print / export ====== */
+@media print {
+  body.theme-modern,
+  html.theme-modern {
+    background: white;
+    color: black;
+  }
+  body.theme-modern .banner {
+    background: #023882;
+    border-bottom: none;
+  }
+  #theme-toggle {
+    display: none !important;
+  }
+}
