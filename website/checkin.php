@@ -104,6 +104,10 @@ make_banner('Racer Check-In');
   <input id="mobile-button" type="button" value="Mobile"
       onclick="handle_qrcode_button_click()"/>
 
+  <input type="button" value="Quick"
+        style="position: absolute; left: 220px; top: 75px; width: 100px; height: 37px; font-size: large; line-height: 1.0;"
+        onclick="window.location='checkin-quick.php';"/>
+
   <input class="bulk_button"
         type="button" value="Bulk"
         onclick='show_bulk_form();'/>

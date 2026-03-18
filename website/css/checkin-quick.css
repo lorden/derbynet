@@ -1,0 +1,300 @@
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+#search-section {
+  padding: 12px 16px 8px 16px;
+  background: #f4f4f4;
+  border-bottom: 1px solid #ddd;
+}
+
+#search-wrapper {
+  position: relative;
+}
+
+#search-input {
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 20px;
+  padding: 12px 40px 12px 16px;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  font-family: sans-serif;
+}
+
+#search-input:focus {
+  border-color: #3388cc;
+  box-shadow: 0 0 8px rgba(51, 136, 204, 0.3);
+}
+
+#search-clear {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 28px;
+  color: #999;
+  cursor: pointer;
+  line-height: 1;
+}
+
+#search-clear:hover {
+  color: #333;
+}
+
+#search-results-count {
+  font-size: 14px;
+  color: #666;
+  margin-top: 6px;
+  min-height: 20px;
+}
+
+/* Prompt section */
+#prompt-section {
+  text-align: center;
+  padding: 60px 20px;
+  color: #888;
+  font-size: 18px;
+}
+
+/* No results */
+#no-results {
+  text-align: center;
+  padding: 40px 20px;
+  color: #cc4444;
+  font-size: 18px;
+}
+
+/* Racer navigation */
+#racer-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  background: #f9f9f9;
+  border-bottom: 1px solid #eee;
+}
+
+.nav-button {
+  background: #023882;
+  color: white;
+  border: none;
+  font-size: 28px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.nav-button:hover {
+  background: #034ab0;
+}
+
+.nav-button:disabled {
+  background: #ccc;
+  cursor: default;
+}
+
+#racer-position {
+  font-size: 16px;
+  color: #555;
+  margin: 0 20px;
+  min-width: 60px;
+  text-align: center;
+}
+
+/* Racer info */
+#racer-info {
+  padding: 20px 16px 12px 16px;
+  text-align: center;
+}
+
+#racer-name {
+  font-size: 32px;
+  font-weight: bold;
+  color: #023882;
+  margin-bottom: 8px;
+}
+
+#racer-details {
+  font-size: 16px;
+  color: #555;
+  line-height: 1.6;
+}
+
+#racer-details .detail-label {
+  font-weight: bold;
+  color: #333;
+}
+
+/* Missing info warning */
+#missing-info {
+  margin: 0 16px 12px 16px;
+  padding: 12px 16px;
+  background: #fff3cd;
+  border: 1px solid #ffc107;
+  border-radius: 8px;
+}
+
+#missing-info-title {
+  font-weight: bold;
+  color: #856404;
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+#missing-info-list {
+  margin: 0;
+  padding-left: 20px;
+  color: #856404;
+  font-size: 14px;
+}
+
+#missing-info-list li {
+  border: none;
+  text-align: left;
+  padding: 2px 0;
+}
+
+/* Action buttons area */
+#action-buttons {
+  padding: 16px;
+}
+
+#photo-actions {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.action-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: sans-serif;
+  transition: all 0.15s ease;
+  background: white;
+  position: relative;
+}
+
+.action-button:hover {
+  border-color: #023882;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.action-button:active {
+  transform: scale(0.98);
+}
+
+/* Photo buttons */
+.photo-button {
+  flex: 1;
+  padding: 20px 12px;
+  min-height: 120px;
+}
+
+.action-icon {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 8px;
+  object-fit: contain;
+}
+
+.action-label {
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+}
+
+.action-status {
+  font-size: 13px;
+  margin-top: 4px;
+  min-height: 18px;
+}
+
+/* Photo status indicators */
+.photo-button.has-photo {
+  border-color: #28a745;
+  background: #f0fff4;
+}
+
+.photo-button.has-photo .action-status {
+  color: #28a745;
+}
+
+.photo-button.no-photo {
+  border-color: #dc3545;
+  background: #fff5f5;
+}
+
+.photo-button.no-photo .action-status {
+  color: #dc3545;
+}
+
+/* Pass inspection button -- the main CTA */
+.pass-button {
+  width: 100%;
+  padding: 24px 16px;
+  min-height: 90px;
+  font-size: 24px;
+  background: #023882;
+  color: white;
+  border-color: #023882;
+}
+
+.pass-button .action-label {
+  color: white;
+  font-size: 24px;
+}
+
+.pass-button .action-status {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 15px;
+}
+
+.pass-button:hover {
+  background: #034ab0;
+  border-color: #034ab0;
+  box-shadow: 0 4px 12px rgba(2, 56, 130, 0.3);
+}
+
+/* When already passed */
+.pass-button.is-passed {
+  background: #28a745;
+  border-color: #28a745;
+}
+
+.pass-button.is-passed:hover {
+  background: #218838;
+  border-color: #218838;
+  box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+}
+
+.pass-button.is-passed .action-label {
+  color: white;
+}
+
+/* Upload preview inside photo button */
+.photo-button .preview-thumb {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+/* Hidden utility class */
+.hidden {
+  display: none !important;
+}
